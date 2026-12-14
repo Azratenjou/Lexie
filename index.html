@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nine Roses for Lexie</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#08060D;--royal:#7025B5;--violet:#42106F;--lav:#C6A0FF;--text:#ece4f8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);font-family:Quicksand,"Segoe UI",sans-serif;overflow-x:hidden}
+[hidden]{display:none!important}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+#intro{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px;padding:24px;text-align:center;transition:opacity 1.2s,visibility 1.2s}
+#intro.hide{opacity:0;visibility:hidden}
+#intro p{font:clamp(2rem,8vw,3.2rem)/1.35 "Great Vibes",cursive;animation:rise 2.4s both}
+#intro button{animation:rise 2s 1.2s both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+button{font:500 1rem Quicksand,sans-serif;color:#fff;background:linear-gradient(135deg,var(--violet),var(--royal));border:1px solid rgba(198,160,255,.6);border-radius:50px;padding:14px 30px;cursor:pointer;box-shadow:0 0 24px rgba(112,37,181,.55);transition:box-shadow .4s}
+button:hover{box-shadow:0 0 42px rgba(198,160,255,.7)}
+button:focus-visible{outline:2px solid var(--lav);outline-offset:4px}
+main{display:flex;flex-direction:column;align-items:center;padding:calc(20px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom))}
+h1{font:400 clamp(2.4rem,10vw,4rem)/1.4 "Great Vibes",cursive;text-align:center;padding:0 8px;background:linear-gradient(110deg,#fff,var(--lav) 55%,#9b55e0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stage{position:relative;width:min(96vw,500px,60vh);opacity:0;transition:opacity 2.4s}
+.go .stage{opacity:1}
+svg{position:relative;display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 80%}
+.go svg{animation:sway 7s ease-in-out 12s infinite alternate}
+@keyframes sway{33%{transform:rotate(.7deg)}66%{transform:rotate(-.7deg)}}
+.glow{position:absolute;inset:-8% -14% 14%;background:radial-gradient(closest-side,rgba(112,37,181,.55),rgba(66,16,111,.25) 55%,transparent);animation:breathe 5s ease-in-out infinite alternate}
+@keyframes breathe{from{opacity:.65}to{opacity:1;transform:scale(1.05)}}
+.stem{fill:none;stroke-linecap:round;stroke-dasharray:1 2;stroke-dashoffset:1.02;transition:stroke-dashoffset 2.4s ease-in-out .6s}
+.go .stem{stroke-dashoffset:0}
+.leaf{transform:scale(0) rotate(-35deg);opacity:0;transition:transform 1.8s cubic-bezier(.22,1,.36,1) var(--d),opacity 1s var(--d)}
+.l{transform:scale(0) rotate(-75deg);opacity:0;transition:transform 2s cubic-bezier(.25,.9,.3,1) var(--d),opacity 1.2s var(--d)}
+.go .leaf,.go .l{transform:none;opacity:1}
+.rib{opacity:0;transform:translateY(10px);transition:opacity 1.6s 2.6s,transform 1.6s 2.6s}
+.go .rib{opacity:1;transform:none}
+.spark{position:absolute;border-radius:50%;background:#e8d8ff;box-shadow:0 0 8px 3px #9b4ee6;opacity:0;pointer-events:none}
+.go .spark{animation:twinkle 3.6s ease-in-out var(--d) infinite}
+@keyframes twinkle{50%{opacity:.9;transform:translateY(-10px)}}
+.msg{max-width:34rem;text-align:center;line-height:1.85;font-size:1.04rem;visibility:hidden;transition:visibility 0s .9s}
+.msg.show{visibility:visible;transition-delay:0s}
+.msg p{margin-top:1.1em;opacity:0;transform:translateY(12px);transition:opacity .8s,transform .8s}
+.msg.show p{opacity:1;transform:none;transition:opacity 1.6s var(--d),transform 1.6s var(--d)}
+.msg .hi{font:2.2rem "Great Vibes",cursive;color:var(--lav)}
+.msg .foot{font-size:.85rem;color:#a995c9;margin-top:2.4em}
+.reset *{transition:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){svg,.glow,.spark{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<section id="intro">
+  <p>Someone made something for you...</p>
+  <button id="open">Open your gift ♡</button>
+</section>
+
+<main id="gift" hidden>
+  <h1>Nine Roses for Lexie</h1>
+  <div class="stage" id="stage">
+    <div class="glow"></div>
+    <svg id="bq" viewBox="0 0 400 520" role="img" aria-label="A bouquet of nine purple roses tied with a black ribbon"></svg>
+  </div>
+  <div class="msg" id="msg">
+    <p class="hi">My lexie</p>
+    <p> Haiii haii I know this might be random po. And I know we haven't known each other for that long, pero I'm genuinely happy that I got the chance to meet you and get to know you.</p>
+    <p>Here's my 9 roses for you if you know the meaning hehehehe. I wish I could give you these roses in person huhu, but distance and circumstances won't let me right now. So I thought I'd make something for you instead po.</p>
+    <p>Nine little roses, made entirely of program, but each one carries a genuine thought.</p>
+    <p>I hope these flowers bring a smile to your face, just as getting to know you has brought happiness to mine. Huhu for now eto po muna kaya kong ibigay, but when the day comes. Where I can buy you everything, I'll promise to give you a big bouquet.</p>
+    <p>Take care always po, okieee? wabb u, ayy ayy hehehe.</p>
+    <p>For you, I would my baby</p>
+    <p><button id="again">Watch them bloom again</button></p>
+    <p class="foot">Made with care, from a distance. ♡</p>
+  </div>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const R = (a, b) => a + Math.random() * (b - a);
+
+/* ---------- The bouquet ---------- */
+// Each rose: x, y, size, tilt, squash, shade, bloom order (listed back to front)
+const roses = [
+  [200, 82, .97, -5, .93, 1, 0],
+  [127,113, 1,  -22, .91, 0, 1],
+  [273,111, .98, 20, .92, 2, 2],
+  [ 67,184, .93,-36, .89, 2, 3],
+  [200,171,1.12,  7, 1,   1, 8],
+  [333,181, .94, 35, .89, 0, 4],
+  [122,243,1.02,-19, .93, 0, 5],
+  [279,240,1.03, 23, .92, 2, 6],
+  [200,268,1.04, -8, .9,  1, 7]
+];
+const shades = [ // heart, body, highlight
+  ['#1c0434', '#42106F', '#8e4bd0'],
+  ['#2b0853', '#7025B5', '#b985f7'],
+  ['#3d0f6b', '#8b4ad4', '#dfc9ff']
+];
+const PETAL = 'M0 6C-26 4-45-18-34-37C-25-51-9-47 0-43C9-47 25-51 34-37C45-18 26 4 0 6Z';
+const RIM = 'M-34-37C-25-51-9-47 0-43C9-47 25-51 34-37';
+
+const petal = (angle, size, g) => `<g transform="rotate(${angle}) scale(${size})">
+  <path d="${PETAL}" fill="url(#g${g})" stroke="#10021d" stroke-opacity=".65" stroke-width="1.8"/>
+  <path d="${RIM}" fill="none" stroke="#C6A0FF" stroke-opacity=".65" stroke-width="1.2"/>
+  <path d="M-21-32Q-17-16-5-5M20-34Q19-21 11-11" fill="none" stroke="#C6A0FF" stroke-opacity=".18"/></g>`;
+
+function layer(count, size, turn, lift, g, delay) {
+  let petals = '';
+  for (let i = 0; i < count; i++)
+    petals += petal(turn + i * 360 / count + (i % 2 ? 6 : -5), size * (i % 2 ? .93 : 1), g);
+  return `<g transform="translate(0 ${lift})"><g class="l" style="--d:${delay}s">${petals}</g></g>`;
+}
+
+function rose([x, y, size, tilt, squash, g, order], i) {
+  const d = 3.2 + order * .7, turn = i * 47;
+  const sepals = [-44, 4, 46].map(a =>
+    `<g transform="rotate(${a})"><path class="l" style="--d:${d - .3}s" d="M-10 26Q-6 52 1 68Q3 50 10 26Z" fill="url(#leafFill)"/></g>`).join('');
+  return `<g transform="translate(${x} ${y}) rotate(${tilt}) scale(${size} ${size * squash})">
+    ${sepals}
+    <circle class="l" style="--d:${d + 1}s" r="60" fill="url(#shadow)"/>
+    ${layer(6, 1, turn, 0, g, d + 1)}
+    ${layer(5, .8, turn + 34, -2, g, d + .72)}
+    ${layer(4, .61, turn + 8, -4, g, d + .46)}
+    ${layer(3, .45, turn + 62, -5, g, d + .22)}
+    <g transform="translate(0 -6)"><g class="l" style="--d:${d}s">
+      <path d="M-19 1C-20-24 21-23 19 2C16 23-17 23-19 1Z" fill="url(#g${g})"/>
+      <path d="M-18-1C-16-20 10-23 17-6C7-15-9-13-18-1ZM17 3C15 20-9 22-17 7C-6 15 9 14 17 3ZM-10 8C-17-6-1-17 10-7C0-10-9-3-10 8ZM10-3C13 9-1 14-8 5C1 9 8 5 10-3ZM-5 1C-5-8 7-8 6 1C2-4-2-3-5 1Z"
+        fill="${shades[g][0]}" stroke="#C6A0FF" stroke-opacity=".75" stroke-width=".9"/>
+    </g></g></g>`;
+}
+
+function leaf([x, y, angle, size], i) {
+  return `<g transform="translate(${x} ${y}) rotate(${angle}) scale(${size})"><g class="leaf" style="--d:${2.1 + i * .14}s">
+    <path d="M0 0C-12-6-30-22-20-40Q-12-52 0-64Q12-52 20-40C30-22 12-6 0 0Z" fill="url(#leafFill)" stroke="#4b8a5b" stroke-opacity=".55"/>
+    <path d="M0 0V-55M0-14L-13-26M0-14L13-26M0-28L-13-41M0-28L13-41M0-42L-7-50M0-42L7-50" fill="none" stroke="#6aa377" stroke-opacity=".45"/>
+  </g></g>`;
+}
+
+const stems = roses.map(([x, y]) => {
+  const d = `M${200 - (x - 200) * .22} 508C200 422 ${200 + (x - 200) * .1} 372 ${x} ${y + 15}`;
+  return `<path class="stem" pathLength="1" d="${d}" stroke="#153821" stroke-width="5.5"/>
+          <path class="stem" pathLength="1" d="${d}" stroke="#47875a" stroke-width="1.4"/>`;
+}).join('');
+
+const ribbonShapes = [
+  'M195 408C184 440 166 462 146 490L164 485L173 503C181 468 195 440 207 411Z',
+  'M205 408C216 440 234 462 254 490L236 485L227 503C219 468 205 440 193 411Z',
+  'M170 391Q200 403 230 391L227 415Q200 427 173 415Z',
+  'M197 406C166 368 122 376 130 402C137 428 176 422 197 410Z',
+  'M203 406C234 368 278 376 270 402C263 428 224 422 203 410Z',
+  'M188 398Q200 392 212 398L214 419Q200 426 186 419Z'
+];
+
+$('#bq').innerHTML = `<defs>
+  ${shades.map((s, i) => `<radialGradient id="g${i}" gradientUnits="userSpaceOnUse" cx="0" cy="3" r="52">
+    <stop offset=".12" stop-color="${s[0]}"/><stop offset=".66" stop-color="${s[1]}"/><stop offset="1" stop-color="${s[2]}"/></radialGradient>`).join('')}
+  <radialGradient id="shadow"><stop offset=".55" stop-color="#05020a" stop-opacity=".75"/><stop offset="1" stop-color="#05020a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="leafFill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2f6b43"/><stop offset="1" stop-color="#0b2416"/></linearGradient>
+  </defs>
+  ${[[76,152,-62,1.15],[324,152,62,1.15],[151,77,-28,1],[249,77,28,1],[72,233,-99,1.08],[328,233,99,1.08],[134,284,-126,1.1],[266,284,126,1.1]].map(leaf).join('')}
+  ${stems}
+  ${roses.map(rose).join('')}
+  ${[[187,366,-66,.9],[214,354,58,.95]].map(leaf).join('')}
+  <g class="rib">
+    ${ribbonShapes.map(d => `<path d="${d}" fill="#0f0c16" stroke="#7025B5" stroke-width="1.5"/>`).join('')}
+    <path d="M191 405C168 383 142 384 139 399M209 405C232 383 258 384 261 399M176 398Q200 409 224 398M193 422Q180 456 161 480M207 422Q220 456 239 480"
+      fill="none" stroke="#C6A0FF" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"/>
+  </g>`;
+
+// Glowing sparks around the flowers
+for (let i = 0; i < 18; i++) {
+  const s = document.createElement('i'), a = i / 18 * Math.PI * 2, size = R(2, 4);
+  s.className = 'spark';
+  s.style.cssText = `left:${50 + Math.cos(a) * R(40, 54)}%;top:${36 + Math.sin(a) * R(30, 40)}%;width:${size}px;height:${size}px;--d:${R(4, 9)}s`;
+  $('#stage').appendChild(s);
+}
+
+/* ---------- Floating dust and falling petals ---------- */
+const canvas = $('#fx'), ctx = canvas.getContext('2d');
+const small = innerWidth < 600, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W, H, last = 0, falling = false;
+function resize() {
+  const ratio = Math.min(devicePixelRatio || 1, 1.5);
+  W = innerWidth; H = innerHeight;
+  canvas.width = W * ratio; canvas.height = H * ratio;
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+}
+addEventListener('resize', resize); resize();
+
+const dot = document.createElement('canvas'); dot.width = dot.height = 32;
+const dc = dot.getContext('2d'), grad = dc.createRadialGradient(16, 16, 0, 16, 16, 16);
+grad.addColorStop(0, '#eadcff'); grad.addColorStop(.25, 'rgba(160,90,240,.7)'); grad.addColorStop(1, 'rgba(112,37,181,0)');
+dc.fillStyle = grad; dc.fillRect(0, 0, 32, 32);
+
+const dust = Array.from({ length: small ? 34 : 60 }, () =>
+  ({ x: Math.random(), y: Math.random(), s: R(4, 13), v: R(.005, .018), p: R(0, 7) }));
+const petals = Array.from({ length: calm ? 0 : small ? 11 : 20 }, (_, i) =>
+  ({ x: Math.random(), y: R(-1, 0), s: R(.6, 1.1), v: R(.03, .06), p: R(0, 7), c: ['#7025B5', '#9457d6', '#C6A0FF'][i % 3] }));
+
+function draw(now) {
+  const dt = Math.min((now - last) / 1000, .05), t = now / 1000;
+  last = now;
+  ctx.clearRect(0, 0, W, H);
+  for (const d of dust) {
+    if (!calm) d.y -= d.v * dt;
+    if (d.y < -.02) { d.y = 1.02; d.x = Math.random(); }
+    ctx.globalAlpha = .2 + .25 * (1 + Math.sin(t * 1.3 + d.p));
+    ctx.drawImage(dot, d.x * W + Math.sin(t * .4 + d.p) * 14, d.y * H, d.s, d.s);
+  }
+  if (falling) for (const f of petals) {
+    f.y += f.v * dt;
+    if (f.y > 1.05) { f.y = -.05; f.x = Math.random(); }
+    ctx.save();
+    ctx.translate(f.x * W + Math.sin(t * .7 + f.p) * 34, f.y * H);
+    ctx.rotate(Math.sin(t * .6 + f.p) * 1.4);
+    ctx.scale(f.s, f.s * (.4 + .6 * Math.abs(Math.cos(t * .8 + f.p))));
+    ctx.globalAlpha = .6; ctx.fillStyle = f.c;
+    ctx.beginPath(); ctx.moveTo(0, 9);
+    ctx.bezierCurveTo(-13, 3, -12, -12, -4, -10);
+    ctx.quadraticCurveTo(0, -7, 4, -10);
+    ctx.bezierCurveTo(12, -12, 13, 3, 0, 9);
+    ctx.fill(); ctx.restore();
+  }
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+/* ---------- The sequence ---------- */
+const msg = $('#msg');
+let timer;
+[...msg.children].forEach((el, i) => el.style.setProperty('--d', i * .7 + 's'));
+
+function bloom() {
+  document.body.classList.add('go');
+  falling = true;
+  timer = setTimeout(() => {
+    msg.classList.add('show');
+    // Gently bring the start of the message into view
+    const top = msg.offsetTop - innerHeight * .55;
+    if (scrollY < 40 && top > 0) scrollTo({ top, behavior: 'smooth' });
+  }, 11500);
+}
+
+$('#open').onclick = () => {
+  $('#intro').classList.add('hide');
+  $('#gift').hidden = false;
+  setTimeout(bloom, 900);
+};
+
+$('#again').onclick = () => {
+  const stage = $('#stage');
+  clearTimeout(timer);
+  stage.style.opacity = 0;
+  msg.classList.remove('show');
+  scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(() => {
+    document.body.classList.add('reset');
+    document.body.classList.remove('go');
+    void document.body.offsetWidth;            // apply the closed state instantly
+    document.body.classList.remove('reset');
+    stage.style.opacity = '';
+    setTimeout(bloom, 100);
+  }, 2400);
+};
+</script>
+</body>
+</html>
